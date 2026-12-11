@@ -5,7 +5,7 @@
    saves browser preview + exports content.json on static hosting.
    ========================================================================== */
 
-import { loadContent, mountSharedChrome, PREVIEW_STORAGE_KEY, esc } from "./site.js";
+import { loadContent, mountSharedChrome, PREVIEW_STORAGE_KEY, siteUrl, esc } from "./site.js";
 
 const SESSION_KEY = "zawq_admin_session_pass_v1";
 
@@ -501,7 +501,7 @@ async function saveContent() {
   localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(state));
 
   try {
-    const res = await fetch("/api/content", {
+    const res = await fetch(siteUrl("api/content"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

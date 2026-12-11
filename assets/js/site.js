@@ -6,6 +6,24 @@
    ========================================================================== */
 
 export const PREVIEW_STORAGE_KEY = "zawq_content_preview_v1";
+export const SITE_BASE = new URL("../../", import.meta.url);
+
+export function siteUrl(pathStr = "") {
+  const s = String(pathStr || "").trim();
+  if (!s || s === "/") return SITE_BASE.href;
+  if (
+    s.startsWith("#") ||
+    s.startsWith("https://") ||
+    s.startsWith("http://") ||
+    s.startsWith("mailto:") ||
+    s.startsWith("tel:") ||
+    s.startsWith("data:")
+  ) {
+    return s;
+  }
+  const clean = s.replace(/^\/+/, "");
+  return new URL(clean, SITE_BASE).href;
+}
 
 const ICONS = {
   map: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
@@ -47,13 +65,18 @@ export function sanitizeUrl(url) {
   if (!url) return "";
   const trimmed = String(url).trim();
   if (
-    trimmed.startsWith("/") ||
-    trimmed.startsWith("./") ||
     trimmed.startsWith("https://") ||
     trimmed.startsWith("http://") ||
     trimmed.startsWith("data:image/")
   ) {
     return trimmed;
+  }
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("./") ||
+    trimmed.startsWith("assets/")
+  ) {
+    return siteUrl(trimmed.replace(/^\.\//, ""));
   }
   return "";
 }
@@ -95,10 +118,10 @@ export function renderMediaSlot({ label, imageUrl = "", aspect = "4 / 3", alt = 
 export async function loadContent() {
   let remote = null;
   try {
-    const res = await fetch("/data/content.json", { cache: "no-cache" });
+    const res = await fetch(siteUrl("data/content.json"), { cache: "no-cache" });
     if (res.ok) remote = await res.json();
   } catch (err) {
-    console.warn("Could not fetch /data/content.json", err);
+    console.warn("Could not fetch content.json", err);
   }
 
   try {
@@ -127,13 +150,13 @@ export function mountSharedChrome(data, currentPageId) {
     const navLinksHtml = data.navigation
       .map(
         (item) =>
-          `<a class="desktop-nav__link" href="${esc(item.href)}" ${item.id === currentPageId ? 'aria-current="page"' : ""}>${esc(item.label)}</a>`
+          `<a class="desktop-nav__link" href="${esc(siteUrl(item.href))}" ${item.id === currentPageId ? 'aria-current="page"' : ""}>${esc(item.label)}</a>`
       )
       .join("");
 
     headerEl.innerHTML = `
       <div class="container site-header__inner">
-        <a class="brand-mark" href="/" aria-label="${esc(data.meta.brandAr)} — الرئيسية">
+        <a class="brand-mark" href="${esc(siteUrl("/"))}" aria-label="${esc(data.meta.brandAr)} — الرئيسية">
           <span class="brand-mark__emblem" aria-hidden="true"><span></span></span>
           <span class="brand-mark__text">
             <span class="brand-mark__ar">${esc(data.meta.brandAr)}</span>
@@ -171,7 +194,7 @@ export function mountSharedChrome(data, currentPageId) {
       ${data.navigation
         .map(
           (item) => `
-        <a class="mobile-drawer__link" href="${esc(item.href)}" ${item.id === currentPageId ? 'aria-current="page"' : ""}>
+        <a class="mobile-drawer__link" href="${esc(siteUrl(item.href))}" ${item.id === currentPageId ? 'aria-current="page"' : ""}>
           <span>${esc(item.label)}</span>
           ${icon("arrowLeft")}
         </a>`
@@ -200,7 +223,7 @@ export function mountSharedChrome(data, currentPageId) {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a class="brand-mark" href="/">
+            <a class="brand-mark" href="${esc(siteUrl("/"))}">
               <span class="brand-mark__emblem" aria-hidden="true"><span></span></span>
               <span class="brand-mark__text">
                 <span class="brand-mark__ar">${esc(data.meta.brandAr)}</span>
@@ -213,7 +236,7 @@ export function mountSharedChrome(data, currentPageId) {
           <div>
             <h3 class="footer-col__title">الصفحات</h3>
             <ul class="footer-links">
-              ${data.navigation.map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`).join("")}
+              ${data.navigation.map((item) => `<li><a href="${esc(siteUrl(item.href))}">${esc(item.label)}</a></li>`).join("")}
             </ul>
           </div>
 
@@ -250,7 +273,7 @@ export function mountSharedChrome(data, currentPageId) {
 
         <div class="footer-bottom">
           <span>© ${yearAr} ${esc(data.footer.copyright)}</span>
-          <a class="footer-admin-link" href="/admin/">إدارة المحتوى</a>
+          <a class="footer-admin-link" href="${esc(siteUrl("/admin/"))}">إدارة المحتوى</a>
         </div>
       </div>
     `;
@@ -270,7 +293,7 @@ function mountFixedElements(data, currentPageId, waDefault, telHref) {
     document.body.appendChild(fixedRoot);
   }
 
-  const finishingTarget = currentPageId === "finishing" ? "#finishing-quote" : "/finishing/";
+  const finishingTarget = currentPageId === "finishing" ? "#finishing-quote" : siteUrl("/finishing/");
 
   fixedRoot.innerHTML = `
     <a class="finishing-tab" href="${esc(finishingTarget)}" aria-label="${esc(data.fixedElements.finishingTabAria)}">
@@ -457,7 +480,7 @@ export function renderFinishingBanner(container, data) {
         <p class="finishing-banner__desc">${esc(b.description)}</p>
       </div>
       <div>
-        <a class="btn btn--primary" href="${esc(b.href)}">
+        <a class="btn btn--primary" href="${esc(siteUrl(b.href))}">
           <span>${esc(b.ctaLabel)}</span>
           ${icon("arrowLeft")}
         </a>
