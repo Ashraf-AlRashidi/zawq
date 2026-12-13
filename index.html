@@ -15,17 +15,17 @@
 <body id="top">
   <a class="skip-link" href="#main-content">انتقل للمحتوى</a>
 
-  <!-- Header: nav on right (RTL start), logo height 32px strictly on visual left -->
+  <!-- Header: all 4 nav links matching page order, logo height 40px strictly on visual left -->
   <header class="site-header">
     <div class="container site-header__inner">
       <nav class="site-nav" aria-label="Primary Navigation">
         <a class="site-nav__link en" href="#packages">Packages</a>
-        <a class="site-nav__link site-nav__link--desktop en" href="#process">Process</a>
-        <a class="site-nav__link site-nav__link--desktop en" href="#area">Area</a>
+        <a class="site-nav__link en" href="#process">Process</a>
+        <a class="site-nav__link en" href="#area">Area</a>
         <a class="site-nav__link en" href="#booking">Booking</a>
       </nav>
       <a class="site-header__logo" href="#top" aria-label="ZAWQ — For Finishing and Decoration">
-        <img src="./assets/images/zawq-logo.png" alt="ZAWQ — For Finishing and Decoration" height="32">
+        <img src="./assets/images/zawq-logo.png" alt="ZAWQ — For Finishing and Decoration" height="40">
       </a>
     </div>
   </header>
@@ -33,16 +33,18 @@
   <main id="main-content">
     <!-- 1. HERO -->
     <section class="hero" aria-label="ZAWQ Overview">
-      <div class="hero__motif-wrap" aria-hidden="true">
-        <img class="hero__motif" src="./assets/images/zawq-logo-motif.png" alt="">
-      </div>
       <div class="container">
-        <div class="hero__content">
-          <h1 class="hero__brand en">ZAWQ</h1>
-          <p class="hero__sub en">For Finishing and Decoration</p>
-          <div class="hero__rule" aria-hidden="true"></div>
-          <p class="hero__line">تشطيب وتنظيف في الساحل الشمالي — بمواعيد وبحجز مسبق</p>
-          <a class="btn btn--primary hero__cta" href="#booking">اطلب عرض سعر</a>
+        <div class="hero__grid">
+          <div class="hero__content">
+            <h1 class="hero__brand en">ZAWQ</h1>
+            <p class="hero__sub en">For Finishing and Decoration</p>
+            <div class="hero__rule" aria-hidden="true"></div>
+            <p class="hero__line">تشطيب وتنظيف في الساحل الشمالي — بمواعيد وبحجز مسبق</p>
+            <a class="btn btn--primary hero__cta" href="#booking">اطلب عرض سعر</a>
+          </div>
+          <div class="hero__motif-wrap" aria-hidden="true">
+            <img class="hero__motif" src="./assets/images/zawq-logo-motif.png" alt="">
+          </div>
         </div>
       </div>
     </section>
@@ -61,6 +63,7 @@
             <div class="package-card__head">
               <span class="package-card__tag en">By Appointment</span>
               <h3 class="package-card__name en">Chalet Cleaning</h3>
+              <p class="package-card__price" data-price-key="chalet" hidden></p>
               <p class="package-card__desc">تنظيف وتجهيز سريع للوحدة قبل وصولك أو بعد الإقامة.</p>
             </div>
             <ul class="package-card__list">
@@ -68,10 +71,6 @@
               <li>تنظيف وتعقيم الحمامات والمطبخ والأسطح</li>
               <li>تلميع الزجاج والمرايا وترتيب الغرف</li>
             </ul>
-            <div class="package-card__price-row">
-              <span class="package-card__price-label en">Price</span>
-              <span class="package-card__price">حسب المساحة</span>
-            </div>
             <button type="button" class="btn btn--outline btn--full" data-select-package="Chalet Cleaning — تنظيف وتجهيز الشاليه">اختار الباقة</button>
           </article>
 
@@ -79,6 +78,7 @@
             <div class="package-card__head">
               <span class="package-card__tag en">Most Requested</span>
               <h3 class="package-card__name en">Post-Finishing Clean</h3>
+              <p class="package-card__price" data-price-key="postFinish" hidden></p>
               <p class="package-card__desc">تنظيف دقيق بعد التشطيب عشان الوحدة تبقى جاهزة للفرش.</p>
             </div>
             <ul class="package-card__list">
@@ -86,10 +86,6 @@
               <li>تنظيف مجاري الألوميتال والزجاج والأبواب</li>
               <li>غسيل وتلميع الأرضيات والحمامات والمطبخ</li>
             </ul>
-            <div class="package-card__price-row">
-              <span class="package-card__price-label en">Price</span>
-              <span class="package-card__price">حسب المساحة والحالة</span>
-            </div>
             <button type="button" class="btn btn--primary btn--full" data-select-package="Post-Finishing Clean — تنظيف ما بعد التشطيب">اختار الباقة</button>
           </article>
 
@@ -97,6 +93,7 @@
             <div class="package-card__head">
               <span class="package-card__tag en">By Appointment</span>
               <h3 class="package-card__name en">Finishing &amp; Decoration</h3>
+              <p class="package-card__price" data-price-key="fullFinish" hidden></p>
               <p class="package-card__desc">أعمال تشطيبات وديكور وصيانة للوحدة حسب المعاينة.</p>
             </div>
             <ul class="package-card__list">
@@ -104,11 +101,7 @@
               <li>تنفيذ النقاشة والجبس والنجارة والكهرباء</li>
               <li>إشراف ومتابعة للتسليم في الميعاد المتفق عليه</li>
             </ul>
-            <div class="package-card__price-row">
-              <span class="package-card__price-label en">Price</span>
-              <span class="package-card__price">بعد المعاينة</span>
-            </div>
-            <button type="button" class="btn btn--outline btn--full" data-select-package="Finishing & Decoration — التشطيب والديكور">اطلب عرض سعر</button>
+            <button type="button" class="btn btn--outline btn--full" data-select-package="Finishing & Decoration — التشطيب والديكور">اختار الباقة</button>
           </article>
         </div>
       </div>
@@ -155,64 +148,64 @@
       <div class="container">
         <div class="strip-band__head">
           <span class="strip-band__title en">03 — Before &amp; After</span>
-          <p class="strip-band__note">صور من شغلنا — بنضيف صور جديدة أول بأول.</p>
+          <p class="strip-band__note">نماذج من شغلنا في التشطيب والتنظيف بعد التسليم.</p>
         </div>
 
         <div class="ba-strip" id="ba-strip">
           <article class="ba-card">
             <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before">
+              <div class="ba-card__half ba-card__half--before has-image">
+                <img src="./assets/images/ba-1-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">Before</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
-              <div class="ba-card__half ba-card__half--after">
+              <div class="ba-card__half ba-card__half--after has-image">
+                <img src="./assets/images/ba-1-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">After</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
             </div>
-            <p class="ba-card__caption">تنظيف بعد التشطيب — العلمين الجديدة</p>
+            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
           </article>
 
           <article class="ba-card">
             <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before">
+              <div class="ba-card__half ba-card__half--before has-image">
+                <img src="./assets/images/ba-2-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">Before</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
-              <div class="ba-card__half ba-card__half--after">
+              <div class="ba-card__half ba-card__half--after has-image">
+                <img src="./assets/images/ba-2-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">After</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
             </div>
-            <p class="ba-card__caption">تجهيز شاليه — سيدي عبدالرحمن</p>
+            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
           </article>
 
           <article class="ba-card">
             <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before">
+              <div class="ba-card__half ba-card__half--before has-image">
+                <img src="./assets/images/ba-3-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">Before</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
-              <div class="ba-card__half ba-card__half--after">
+              <div class="ba-card__half ba-card__half--after has-image">
+                <img src="./assets/images/ba-3-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">After</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
             </div>
-            <p class="ba-card__caption">أعمال تشطيب — العلمين الجديدة</p>
+            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
           </article>
 
           <article class="ba-card">
             <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before">
+              <div class="ba-card__half ba-card__half--before has-image">
+                <img src="./assets/images/ba-4-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">Before</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
-              <div class="ba-card__half ba-card__half--after">
+              <div class="ba-card__half ba-card__half--after has-image">
+                <img src="./assets/images/ba-4-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
                 <span class="ba-card__tag en">After</span>
-                <span class="ba-card__soon">قريباً</span>
               </div>
             </div>
-            <p class="ba-card__caption">تنظيف عميق — سيدي عبدالرحمن</p>
+            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
           </article>
         </div>
       </div>
@@ -266,29 +259,47 @@
             </div>
 
             <div class="field">
-              <label class="field__label" for="field-address">
-                <span class="field__label-en en">Address</span>
-              </label>
-              <input class="field__input" id="field-address" name="address" type="text" placeholder="العلمين الجديدة أو سيدي عبدالرحمن — العنوان" required>
-            </div>
-
-            <div class="field">
               <label class="field__label" for="field-package">
-                <span class="field__label-en en">Package</span>
+                <span class="field__label-en en">Package / Work Type</span>
               </label>
               <select class="field__select" id="field-package" name="package" required>
-                <option value="" disabled selected>اختار الباقة</option>
+                <option value="" disabled selected>اختار الباقة / نوع الشغل</option>
                 <option value="Chalet Cleaning — تنظيف وتجهيز الشاليه">Chalet Cleaning — تنظيف وتجهيز الشاليه</option>
                 <option value="Post-Finishing Clean — تنظيف ما بعد التشطيب">Post-Finishing Clean — تنظيف ما بعد التشطيب</option>
                 <option value="Finishing & Decoration — التشطيب والديكور">Finishing &amp; Decoration — التشطيب والديكور</option>
               </select>
             </div>
 
+            <div class="field">
+              <label class="field__label" for="field-size">
+                <span class="field__label-en en">Area (m²)</span>
+              </label>
+              <input class="field__input" id="field-size" name="size" type="text" inputmode="numeric" placeholder="المساحة بالمتر (مثال: 120 متر)" required>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="field-location">
+                <span class="field__label-en en">Location</span>
+              </label>
+              <select class="field__select" id="field-location" name="location" required>
+                <option value="" disabled selected>اختار المنطقة</option>
+                <option value="العلمين الجديدة">العلمين الجديدة</option>
+                <option value="سيدي عبدالرحمن">سيدي عبدالرحمن</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="field-address">
+                <span class="field__label-en en">Address</span>
+              </label>
+              <input class="field__input" id="field-address" name="address" type="text" placeholder="العنوان بالتفصيل" required>
+            </div>
+
             <div class="field field--full">
               <label class="field__label" for="field-condition">
                 <span class="field__label-en en">Unit Condition</span>
               </label>
-              <textarea class="field__textarea" id="field-condition" name="condition" rows="3" placeholder="اوصف حالة الوحدة بدقة (المساحة، جديدة بعد التشطيب أو مقفولة من فترة، وجود دهانات أو تراب...)" required></textarea>
+              <textarea class="field__textarea" id="field-condition" name="condition" rows="3" placeholder="اوصف حالة الوحدة بدقة (جديدة بعد التشطيب أو مقفولة من فترة، وجود دهانات أو تراب...)" required></textarea>
             </div>
 
             <div class="field field--full">
@@ -308,7 +319,8 @@
             </p>
           </div>
 
-          <button class="btn btn--primary btn--full" type="submit">ابعت الطلب على واتساب</button>
+          <button class="btn btn--primary btn--full" id="booking-submit" type="submit">ابعت الطلب على واتساب</button>
+          <p class="booking-hint" id="booking-hint">هيفتح واتساب برسالة جاهزة — دوس إرسال</p>
           <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
         </form>
       </div>
@@ -320,7 +332,7 @@
     <div class="container">
       <div class="site-footer__main">
         <img class="site-footer__logo" src="./assets/images/zawq-logo-white.png" alt="ZAWQ — For Finishing and Decoration">
-        <a class="btn btn--footer" id="footer-whatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--footer" id="footer-whatsapp" href="https://wa.me/201002964561" target="_blank" rel="noopener noreferrer">
           تواصل على واتساب
         </a>
       </div>

@@ -5,7 +5,7 @@
     "nameAr": "زوق"
   },
   "contact": {
-    "whatsappNumber": "201000000000",
+    "whatsappNumber": "201002964561",
     "whatsappGreeting": "السلام عليكم فريق زوق (ZAWQ)، حابب أستفسر عن الخدمات وأحجز ميعاد مسبق."
   },
   "hero": {
@@ -15,6 +15,7 @@
   "packages": [
     {
       "id": "chalet-cleaning",
+      "priceKey": "chalet",
       "nameEn": "Chalet Cleaning",
       "labelAr": "تنظيف وتجهيز الشاليه",
       "descriptionAr": "تنظيف وتجهيز سريع للوحدة قبل وصولك أو بعد الإقامة.",
@@ -23,12 +24,12 @@
         "تنظيف وتعقيم الحمامات والمطبخ والأسطح",
         "تلميع الزجاج والمرايا وترتيب الغرف"
       ],
-      "price": "حسب المساحة",
       "ctaAr": "اختار الباقة",
       "featured": false
     },
     {
       "id": "post-finishing",
+      "priceKey": "postFinish",
       "nameEn": "Post-Finishing Clean",
       "labelAr": "تنظيف ما بعد التشطيب",
       "descriptionAr": "تنظيف دقيق بعد التشطيب عشان الوحدة تبقى جاهزة للفرش.",
@@ -37,12 +38,12 @@
         "تنظيف مجاري الألوميتال والزجاج والأبواب",
         "غسيل وتلميع الأرضيات والحمامات والمطبخ"
       ],
-      "price": "حسب المساحة والحالة",
       "ctaAr": "اختار الباقة",
       "featured": true
     },
     {
       "id": "finishing-decoration",
+      "priceKey": "fullFinish",
       "nameEn": "Finishing & Decoration",
       "labelAr": "التشطيب والديكور",
       "descriptionAr": "أعمال تشطيبات وديكور وصيانة للوحدة حسب المعاينة.",
@@ -51,8 +52,7 @@
         "تنفيذ النقاشة والجبس والنجارة والكهرباء",
         "إشراف ومتابعة للتسليم في الميعاد المتفق عليه"
       ],
-      "price": "بعد المعاينة",
-      "ctaAr": "اطلب عرض سعر",
+      "ctaAr": "اختار الباقة",
       "featured": false
     }
   ],
@@ -76,27 +76,27 @@
   "beforeAfter": [
     {
       "id": "ba-1",
-      "captionAr": "تنظيف بعد التشطيب — العلمين الجديدة",
-      "beforeImage": "",
-      "afterImage": ""
+      "captionAr": "شقة — العلمين الجديدة",
+      "beforeImage": "./assets/images/ba-1-before.jpg",
+      "afterImage": "./assets/images/ba-1-after.jpg"
     },
     {
       "id": "ba-2",
-      "captionAr": "تجهيز شاليه — سيدي عبدالرحمن",
-      "beforeImage": "",
-      "afterImage": ""
+      "captionAr": "شقة — العلمين الجديدة",
+      "beforeImage": "./assets/images/ba-2-before.jpg",
+      "afterImage": "./assets/images/ba-2-after.jpg"
     },
     {
       "id": "ba-3",
-      "captionAr": "أعمال تشطيب — العلمين الجديدة",
-      "beforeImage": "",
-      "afterImage": ""
+      "captionAr": "شقة — العلمين الجديدة",
+      "beforeImage": "./assets/images/ba-3-before.jpg",
+      "afterImage": "./assets/images/ba-3-after.jpg"
     },
     {
       "id": "ba-4",
-      "captionAr": "تنظيف عميق — سيدي عبدالرحمن",
-      "beforeImage": "",
-      "afterImage": ""
+      "captionAr": "شقة — العلمين الجديدة",
+      "beforeImage": "./assets/images/ba-4-before.jpg",
+      "afterImage": "./assets/images/ba-4-after.jpg"
     }
   ],
   "areas": [
