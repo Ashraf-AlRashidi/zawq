@@ -132,32 +132,143 @@ function renderPackages(packages) {
   }
 }
 
-function renderBeforeAfter(items) {
-  const strip = document.getElementById("ba-strip");
-  if (!strip || !Array.isArray(items) || items.length === 0) return;
+function hydrateCompareSlider(data) {
+  if (!data || typeof data !== "object") return;
+  const beforeImg = document.getElementById("ba-img-before");
+  const afterImg = document.getElementById("ba-img-after");
+  const caption = document.getElementById("ba-compare-caption");
 
-  const validPairs = items.filter((item) => Boolean(item.beforeImage && item.afterImage));
-  if (validPairs.length === 0) return;
+  if (beforeImg && data.beforeImage) beforeImg.src = data.beforeImage;
+  if (afterImg && data.afterImage) afterImg.src = data.afterImage;
+  if (caption && data.captionAr) caption.textContent = data.captionAr;
+}
 
-  strip.innerHTML = validPairs
-    .map(
-      (item) => `
-        <article class="ba-card">
-          <div class="ba-card__frames">
-            <div class="ba-card__half ba-card__half--before has-image">
-              <img src="${escapeHtml(item.beforeImage)}" alt="قبل — ${escapeHtml(item.captionAr)}" loading="lazy" width="800" height="600">
-              <span class="ba-card__tag en">Before</span>
-            </div>
-            <div class="ba-card__half ba-card__half--after has-image">
-              <img src="${escapeHtml(item.afterImage)}" alt="بعد — ${escapeHtml(item.captionAr)}" loading="lazy" width="800" height="600">
-              <span class="ba-card__tag en">After</span>
-            </div>
-          </div>
-          <p class="ba-card__caption">${escapeHtml(item.captionAr)}</p>
-        </article>
-      `
-    )
-    .join("");
+function initCompareSlider() {
+  const stage = document.getElementById("ba-compare-stage");
+  if (!stage) return;
+
+  let currentPos = 50;
+  let dragging = false;
+  let hasPlayedIntro = false;
+  let userInteracted = false;
+  let animFrameId = 0;
+
+  function setPosition(pct) {
+    const clamped = Math.max(2, Math.min(98, pct));
+    currentPos = clamped;
+    stage.style.setProperty("--pos", `${clamped}%`);
+    stage.setAttribute("aria-valuenow", String(Math.round(clamped)));
+  }
+
+  function stopIntro() {
+    userInteracted = true;
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = 0;
+    }
+  }
+
+  function updateFromClientX(clientX) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPosition(pct);
+  }
+
+  stage.addEventListener("pointerdown", (event) => {
+    stopIntro();
+    dragging = true;
+    if (stage.setPointerCapture) {
+      stage.setPointerCapture(event.pointerId);
+    }
+    updateFromClientX(event.clientX);
+  });
+
+  stage.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    updateFromClientX(event.clientX);
+  });
+
+  function endDrag(event) {
+    if (!dragging) return;
+    dragging = false;
+    if (stage.releasePointerCapture && stage.hasPointerCapture?.(event.pointerId)) {
+      stage.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  stage.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stopIntro();
+      setPosition(currentPos - 5);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stopIntro();
+      setPosition(currentPos + 5);
+    }
+  });
+
+  // One-time subtle intro sweep: 50% -> 70% -> 50% in 1.2s when entering viewport
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function playIntroOnce() {
+    if (hasPlayedIntro || userInteracted) return;
+    hasPlayedIntro = true;
+
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setPosition(50);
+      return;
+    }
+
+    const duration = 1200;
+    const start = performance.now();
+
+    function frame(now) {
+      if (userInteracted) return;
+      const elapsed = now - start;
+      const progress = Math.min(1, elapsed / duration);
+
+      let pos;
+      if (progress <= 0.5) {
+        pos = 50 + 20 * easeInOutCubic(progress * 2);
+      } else {
+        pos = 70 - 20 * easeInOutCubic((progress - 0.5) * 2);
+      }
+
+      setPosition(pos);
+
+      if (progress < 1) {
+        animFrameId = requestAnimationFrame(frame);
+      } else {
+        animFrameId = 0;
+        setPosition(50);
+      }
+    }
+
+    animFrameId = requestAnimationFrame(frame);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            playIntroOnce();
+            break;
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(stage);
+  }
 }
 
 function bindPackageButtons() {
@@ -287,8 +398,8 @@ async function hydrateFromContent() {
     if (Array.isArray(data?.packages)) {
       renderPackages(data.packages);
     }
-    if (Array.isArray(data?.beforeAfter)) {
-      renderBeforeAfter(data.beforeAfter);
+    if (data?.beforeAfter && !Array.isArray(data.beforeAfter)) {
+      hydrateCompareSlider(data.beforeAfter);
     }
     syncWhatsappButtons();
   } catch {
@@ -297,6 +408,7 @@ async function hydrateFromContent() {
 }
 
 applyPricesToStaticCards();
+initCompareSlider();
 bindPackageButtons();
 bindBookingForm();
 syncWhatsappButtons();

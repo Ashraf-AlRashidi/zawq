@@ -15,9 +15,10 @@
 <body id="top">
   <a class="skip-link" href="#main-content">انتقل للمحتوى</a>
 
-  <!-- Header: all 4 nav links matching page order, logo height 40px strictly on visual left -->
+  <!-- Header: nav links dead-center, enlarged logo (52px mobile / 64px desktop) on visual left -->
   <header class="site-header">
     <div class="container site-header__inner">
+      <div class="site-header__spacer" aria-hidden="true"></div>
       <nav class="site-nav" aria-label="Primary Navigation">
         <a class="site-nav__link en" href="#packages">Packages</a>
         <a class="site-nav__link en" href="#process">Process</a>
@@ -25,7 +26,7 @@
         <a class="site-nav__link en" href="#booking">Booking</a>
       </nav>
       <a class="site-header__logo" href="#top" aria-label="ZAWQ — For Finishing and Decoration">
-        <img src="./assets/images/zawq-logo.png" alt="ZAWQ — For Finishing and Decoration" height="40">
+        <img src="./assets/images/zawq-logo.png" alt="ZAWQ — For Finishing and Decoration">
       </a>
     </div>
   </header>
@@ -143,76 +144,69 @@
       </div>
     </section>
 
-    <!-- 4. BEFORE & AFTER (Compact Horizontal Strip) -->
-    <section class="strip-band" id="work" aria-label="Before and After Strip">
+    <!-- 4. BEFORE & AFTER (Single Interactive Comparison Slider) -->
+    <section class="section section--bordered ba-section" id="work" aria-label="Before and After Comparison">
       <div class="container">
-        <div class="strip-band__head">
-          <span class="strip-band__title en">03 — Before &amp; After</span>
-          <p class="strip-band__note">نماذج من شغلنا في التشطيب والتنظيف بعد التسليم.</p>
-        </div>
+        <header class="section-header ba-section__header">
+          <span class="section-kicker en">03 — Before &amp; After</span>
+          <h2 class="section-title en">Before &amp; After</h2>
+        </header>
 
-        <div class="ba-strip" id="ba-strip">
-          <article class="ba-card">
-            <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before has-image">
-                <img src="./assets/images/ba-1-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">Before</span>
-              </div>
-              <div class="ba-card__half ba-card__half--after has-image">
-                <img src="./assets/images/ba-1-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">After</span>
+        <div class="ba-compare">
+          <div
+            class="ba-compare__stage"
+            id="ba-compare-stage"
+            role="slider"
+            tabindex="0"
+            aria-label="مقارنة قبل وبعد التشطيب — اسحب الخط لتغيير النسبة"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+            style="--pos: 50%;"
+          >
+            <img
+              class="ba-compare__img ba-compare__img--after"
+              id="ba-img-after"
+              src="./assets/images/ba-after.jpg"
+              alt="بعد التشطيب — شقة العلمين الجديدة"
+              width="1200"
+              height="900"
+              loading="lazy"
+              draggable="false"
+            >
+            <img
+              class="ba-compare__img ba-compare__img--before"
+              id="ba-img-before"
+              src="./assets/images/ba-before.jpg"
+              alt="قبل التشطيب — شقة العلمين الجديدة"
+              width="1200"
+              height="900"
+              loading="lazy"
+              draggable="false"
+            >
+
+            <span class="ba-compare__label ba-compare__label--before en" aria-hidden="true">Before</span>
+            <span class="ba-compare__label ba-compare__label--after en" aria-hidden="true">After</span>
+
+            <div class="ba-compare__divider" aria-hidden="true">
+              <div class="ba-compare__handle">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7.5 5.5L3 10L7.5 14.5M12.5 5.5L17 10L12.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
               </div>
             </div>
-            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
-          </article>
+          </div>
 
-          <article class="ba-card">
-            <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before has-image">
-                <img src="./assets/images/ba-2-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">Before</span>
-              </div>
-              <div class="ba-card__half ba-card__half--after has-image">
-                <img src="./assets/images/ba-2-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">After</span>
-              </div>
-            </div>
-            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
-          </article>
-
-          <article class="ba-card">
-            <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before has-image">
-                <img src="./assets/images/ba-3-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">Before</span>
-              </div>
-              <div class="ba-card__half ba-card__half--after has-image">
-                <img src="./assets/images/ba-3-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">After</span>
-              </div>
-            </div>
-            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
-          </article>
-
-          <article class="ba-card">
-            <div class="ba-card__frames">
-              <div class="ba-card__half ba-card__half--before has-image">
-                <img src="./assets/images/ba-4-before.jpg" alt="قبل — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">Before</span>
-              </div>
-              <div class="ba-card__half ba-card__half--after has-image">
-                <img src="./assets/images/ba-4-after.jpg" alt="بعد — شقة العلمين الجديدة" loading="lazy" width="800" height="600">
-                <span class="ba-card__tag en">After</span>
-              </div>
-            </div>
-            <p class="ba-card__caption">شقة — العلمين الجديدة</p>
-          </article>
+          <div class="ba-compare__foot">
+            <p class="ba-compare__hint">اسحب الخط تشوف الفرق</p>
+            <p class="ba-compare__caption" id="ba-compare-caption">شقة — العلمين الجديدة</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 5. SERVICE AREA -->
-    <section class="section" id="area">
+    <section class="section section--bordered" id="area">
       <div class="container">
         <header class="section-header">
           <span class="section-kicker en">04 — Service Area</span>

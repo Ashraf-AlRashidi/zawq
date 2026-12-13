@@ -73,32 +73,12 @@
       "textAr": "فريقنا بيوصل في ميعاده وينفذ البنود المتفق عليها بس."
     }
   ],
-  "beforeAfter": [
-    {
-      "id": "ba-1",
-      "captionAr": "شقة — العلمين الجديدة",
-      "beforeImage": "./assets/images/ba-1-before.jpg",
-      "afterImage": "./assets/images/ba-1-after.jpg"
-    },
-    {
-      "id": "ba-2",
-      "captionAr": "شقة — العلمين الجديدة",
-      "beforeImage": "./assets/images/ba-2-before.jpg",
-      "afterImage": "./assets/images/ba-2-after.jpg"
-    },
-    {
-      "id": "ba-3",
-      "captionAr": "شقة — العلمين الجديدة",
-      "beforeImage": "./assets/images/ba-3-before.jpg",
-      "afterImage": "./assets/images/ba-3-after.jpg"
-    },
-    {
-      "id": "ba-4",
-      "captionAr": "شقة — العلمين الجديدة",
-      "beforeImage": "./assets/images/ba-4-before.jpg",
-      "afterImage": "./assets/images/ba-4-after.jpg"
-    }
-  ],
+  "beforeAfter": {
+    "captionAr": "شقة — العلمين الجديدة",
+    "hintAr": "اسحب الخط تشوف الفرق",
+    "beforeImage": "./assets/images/ba-before.jpg",
+    "afterImage": "./assets/images/ba-after.jpg"
+  },
   "areas": [
     {
       "nameEn": "New Alamein",
