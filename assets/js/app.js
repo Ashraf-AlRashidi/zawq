@@ -3,7 +3,7 @@ const ZAWQ = {
   prices: { chalet: "", postFinish: "", fullFinish: "" }
 };
 
-const DEFAULT_GREETING = "السلام عليكم فريق زوق (ZAWQ)، حابب أستفسر عن الخدمات وأحجز ميعاد مسبق.";
+const DEFAULT_GREETING = "السلام عليكم فريق ذوق (ZAWQ)، حابب أستفسر عن الخدمات وأحجز ميعاد مسبق.";
 
 const PACKAGE_PRICE_KEY = {
   "chalet-cleaning": "chalet",
@@ -34,10 +34,14 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+// No package prices were ever set by the business, so we never invent a number.
+// Every card carries the same honest, indicative line instead.
+const FALLBACK_PRICE_TEXT = "حسب المساحة — عرض سعر مكتوب";
+
 function formatPriceText(priceKey) {
   const raw = ZAWQ.prices?.[priceKey];
   const clean = String(raw ?? "").trim();
-  return clean ? `تبدأ من ${clean} ج.م` : "";
+  return clean ? `تبدأ من ${clean} ج.م (تقديري)` : FALLBACK_PRICE_TEXT;
 }
 
 function applyPricesToStaticCards() {
@@ -141,6 +145,8 @@ function hydrateCompareSlider(data) {
   if (beforeImg && data.beforeImage) beforeImg.src = data.beforeImage;
   if (afterImg && data.afterImage) afterImg.src = data.afterImage;
   if (caption && data.captionAr) caption.textContent = data.captionAr;
+  const notice = document.getElementById("ba-compare-notice");
+  if (notice && data.noticeAr) notice.textContent = data.noticeAr;
 }
 
 function initCompareSlider() {
@@ -361,7 +367,7 @@ function bindBookingForm() {
     }
 
     const lines = [
-      "السلام عليكم فريق زوق (ZAWQ)،",
+      "السلام عليكم فريق ذوق (ZAWQ)،",
       "طلب حجز مسبق وعرض سعر:",
       "",
       `الاسم: ${name}`,
@@ -397,6 +403,10 @@ async function hydrateFromContent() {
     }
     if (Array.isArray(data?.packages)) {
       renderPackages(data.packages);
+    }
+    if (data?.packagesNoteAr) {
+      const note = document.getElementById("packages-note");
+      if (note) note.textContent = data.packagesNoteAr;
     }
     if (data?.beforeAfter && !Array.isArray(data.beforeAfter)) {
       hydrateCompareSlider(data.beforeAfter);

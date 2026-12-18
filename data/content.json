@@ -2,11 +2,11 @@
   "brand": {
     "nameEn": "ZAWQ",
     "subEn": "FOR FINISHING AND DECORATION",
-    "nameAr": "زوق"
+    "nameAr": "ذوق"
   },
   "contact": {
     "whatsappNumber": "201002964561",
-    "whatsappGreeting": "السلام عليكم فريق زوق (ZAWQ)، حابب أستفسر عن الخدمات وأحجز ميعاد مسبق."
+    "whatsappGreeting": "السلام عليكم فريق ذوق (ZAWQ)، حابب أستفسر عن الخدمات وأحجز ميعاد مسبق."
   },
   "hero": {
     "lineAr": "تشطيب وتنظيف في الساحل الشمالي — بمواعيد وبحجز مسبق",
@@ -74,10 +74,11 @@
     }
   ],
   "beforeAfter": {
-    "captionAr": "شقة — العلمين الجديدة",
+    "captionAr": "نموذج توضيحي — شقة بالعلمين الجديدة",
     "hintAr": "اسحب الخط تشوف الفرق",
     "beforeImage": "./assets/images/ba-before.jpg",
-    "afterImage": "./assets/images/ba-after.jpg"
+    "afterImage": "./assets/images/ba-after.jpg",
+    "noticeAr": "الصور دي توضيحية للفرق بين قبل وبعد التشطيب، مش شغل منفّذ لعملاء ذوق. هنستبدلها بنتائج حقيقية من وحداتنا أول ما تتوفر."
   },
   "areas": [
     {
@@ -88,5 +89,6 @@
       "nameEn": "Sidi Abdelrahman",
       "nameAr": "سيدي عبدالرحمن"
     }
-  ]
+  ],
+  "packagesNoteAr": "الأسعار تقديرية وتُحدد بعد معرفة المساحة وحالة الوحدة والبنود المطلوبة — ابعتلنا التفاصيل وهنبعتلك عرض سعر مكتوب قبل أي حجز."
 }
